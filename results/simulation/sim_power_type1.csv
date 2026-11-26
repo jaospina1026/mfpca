@@ -1,0 +1,82 @@
+"scenario","n_scale","n_total","method","strategy","reject","max_eff","mc_se"
+"Null (age only)",0.25,239,"Bands","linear",0.14,0.0268173762586552,0.0245356882927706
+"Null (age only)",0.25,239,"MFPCA","linear",0.18,0.0278958559203224,0.0271661554144123
+"Null (age only)",0.25,239,"Univariate FPCA","linear",0.145,0.0255169654601076,0.0248972890090467
+"Null (age only)",0.25,239,"Bands","none",0.27,0.033596712951175,0.0313926743046845
+"Null (age only)",0.25,239,"MFPCA","none",0.345,0.0374644017827876,0.0336136133136561
+"Null (age only)",0.25,239,"Univariate FPCA","none",0.475,0.04359897658955,0.0353111172295638
+"Null (age only)",0.25,239,"Bands","spline",0.16,0.0284503553822512,0.0259229627936314
+"Null (age only)",0.25,239,"MFPCA","spline",0.195,0.0297702403908986,0.0280156206427771
+"Null (age only)",0.25,239,"Univariate FPCA","spline",0.155,0.0278916811007906,0.0255905255905384
+"Null (age only)",0.25,239,"Bands","spline_ancova",0.04,0.019016270699326,0.013856406460551
+"Null (age only)",0.25,239,"MFPCA","spline_ancova",0.06,0.0207816572205285,0.0167928556237467
+"Null (age only)",0.25,239,"Univariate FPCA","spline_ancova",0.04,0.0195039675401905,0.013856406460551
+"Theta increase",0.25,239,"Bands","spline_ancova",0.235,0.0339771937914418,0.02998124413696
+"Theta increase",0.25,239,"MFPCA","spline_ancova",0.08,0.0222475810188683,0.0191833260932509
+"Theta increase",0.25,239,"Univariate FPCA","spline_ancova",0.075,0.0228662289739539,0.0186245805321892
+"Alpha-peak slowing",0.25,239,"Bands","spline_ancova",0.14,0.0262500454925383,0.0245356882927706
+"Alpha-peak slowing",0.25,239,"MFPCA","spline_ancova",0.405,0.0375426015083164,0.0347113093962184
+"Alpha-peak slowing",0.25,239,"Univariate FPCA","spline_ancova",0.435,0.0415362920025622,0.0350553134346279
+"Aperiodic slope",0.25,239,"Bands","spline_ancova",0.14,0.0250108391807738,0.0245356882927706
+"Aperiodic slope",0.25,239,"MFPCA","spline_ancova",0.095,0.0244455069240992,0.0207334271166153
+"Aperiodic slope",0.25,239,"Univariate FPCA","spline_ancova",0.095,0.0244814313597523,0.0207334271166153
+"Posterior alpha loss",0.25,239,"Bands","spline_ancova",0.29,0.0386577625059313,0.0320858224142689
+"Posterior alpha loss",0.25,239,"MFPCA","spline_ancova",0.1,0.0246640853516843,0.0212132034355964
+"Posterior alpha loss",0.25,239,"Univariate FPCA","spline_ancova",0.065,0.0217826392582315,0.0174320107847603
+"Combined (CAUEEG-like)",0.25,239,"Bands","spline_ancova",0.255,0.0332505703792058,0.0308200421803735
+"Combined (CAUEEG-like)",0.25,239,"MFPCA","spline_ancova",0.165,0.0277666689437271,0.0262464283284412
+"Combined (CAUEEG-like)",0.25,239,"Univariate FPCA","spline_ancova",0.19,0.0307635003915701,0.0277398630133604
+"Null (age only)",0.5,478,"Bands","linear",0.115,0.0120150962860916,0.0225582579114612
+"Null (age only)",0.5,478,"MFPCA","linear",0.19,0.0144027578706185,0.0277398630133604
+"Null (age only)",0.5,478,"Univariate FPCA","linear",0.17,0.0138394259883201,0.0265612499705868
+"Null (age only)",0.5,478,"Bands","none",0.525,0.0239072687385616,0.0353111172295638
+"Null (age only)",0.5,478,"MFPCA","none",0.755,0.0288869779371424,0.0304117575947198
+"Null (age only)",0.5,478,"Univariate FPCA","none",0.86,0.0358736323264727,0.0245356882927706
+"Null (age only)",0.5,478,"Bands","spline",0.16,0.0140711121987941,0.0259229627936314
+"Null (age only)",0.5,478,"MFPCA","spline",0.255,0.0156062664647148,0.0308200421803735
+"Null (age only)",0.5,478,"Univariate FPCA","spline",0.235,0.0147283054725707,0.02998124413696
+"Null (age only)",0.5,478,"Bands","spline_ancova",0.035,0.0095242312129814,0.012995191418367
+"Null (age only)",0.5,478,"MFPCA","spline_ancova",0.065,0.0109464893816136,0.0174320107847603
+"Null (age only)",0.5,478,"Univariate FPCA","spline_ancova",0.05,0.0103417123900025,0.0154110350074224
+"Theta increase",0.5,478,"Bands","spline_ancova",0.485,0.0245903894758775,0.0353394255754108
+"Theta increase",0.5,478,"MFPCA","spline_ancova",0.1,0.0120708232237808,0.0212132034355964
+"Theta increase",0.5,478,"Univariate FPCA","spline_ancova",0.115,0.0133144697627834,0.0225582579114612
+"Alpha-peak slowing",0.5,478,"Bands","spline_ancova",0.15,0.0160202823462027,0.0252487623459052
+"Alpha-peak slowing",0.5,478,"MFPCA","spline_ancova",0.725,0.0306119838239233,0.0315733273507877
+"Alpha-peak slowing",0.5,478,"Univariate FPCA","spline_ancova",0.755,0.0329211910286462,0.0304117575947198
+"Aperiodic slope",0.5,478,"Bands","spline_ancova",0.305,0.0162965146135476,0.0325557214633619
+"Aperiodic slope",0.5,478,"MFPCA","spline_ancova",0.185,0.0143168861215605,0.0274567842253968
+"Aperiodic slope",0.5,478,"Univariate FPCA","spline_ancova",0.225,0.0151003291579556,0.0295275295275443
+"Posterior alpha loss",0.5,478,"Bands","spline_ancova",0.625,0.0300375635382999,0.0342326598440729
+"Posterior alpha loss",0.5,478,"MFPCA","spline_ancova",0.14,0.0144417073870519,0.0245356882927706
+"Posterior alpha loss",0.5,478,"Univariate FPCA","spline_ancova",0.1,0.0126157594163973,0.0212132034355964
+"Combined (CAUEEG-like)",0.5,478,"Bands","spline_ancova",0.47,0.0227717894639778,0.0352916420700426
+"Combined (CAUEEG-like)",0.5,478,"MFPCA","spline_ancova",0.335,0.0180289612515541,0.0333747659167821
+"Combined (CAUEEG-like)",0.5,478,"Univariate FPCA","spline_ancova",0.44,0.0219372182546578,0.0350998575495685
+"Null (age only)",1,954,"Bands","linear",0.135,0.00654270584056945,0.0241635055403805
+"Null (age only)",1,954,"MFPCA","linear",0.22,0.00755639731264148,0.0292916370317536
+"Null (age only)",1,954,"Univariate FPCA","linear",0.135,0.00696431029816592,0.0241635055403805
+"Null (age only)",1,954,"Bands","none",0.885,0.0207811286471506,0.0225582579114612
+"Null (age only)",1,954,"MFPCA","none",0.98,0.0262619215448204,0.00989949493661167
+"Null (age only)",1,954,"Univariate FPCA","none",1,0.0321070741336762,0
+"Null (age only)",1,954,"Bands","spline",0.19,0.00736777775972333,0.0277398630133604
+"Null (age only)",1,954,"MFPCA","spline",0.285,0.00809884165179849,0.0319198214280719
+"Null (age only)",1,954,"Univariate FPCA","spline",0.21,0.0077959783629772,0.0288010416478293
+"Null (age only)",1,954,"Bands","spline_ancova",0.055,0.00473879069294261,0.0161206389451535
+"Null (age only)",1,954,"MFPCA","spline_ancova",0.065,0.00545555701088672,0.0174320107847603
+"Null (age only)",1,954,"Univariate FPCA","spline_ancova",0.055,0.00513237472945388,0.0161206389451535
+"Theta increase",1,954,"Bands","spline_ancova",0.925,0.0219781754950465,0.0186245805321892
+"Theta increase",1,954,"MFPCA","spline_ancova",0.15,0.00675984284392247,0.0252487623459052
+"Theta increase",1,954,"Univariate FPCA","spline_ancova",0.26,0.00829858706175928,0.0310161248385416
+"Alpha-peak slowing",1,954,"Bands","spline_ancova",0.47,0.0121953055936153,0.0352916420700426
+"Alpha-peak slowing",1,954,"MFPCA","spline_ancova",0.98,0.0293714451698831,0.00989949493661167
+"Alpha-peak slowing",1,954,"Univariate FPCA","spline_ancova",0.985,0.0299366340898519,0.00859505671883555
+"Aperiodic slope",1,954,"Bands","spline_ancova",0.515,0.0114431920886092,0.0353394255754108
+"Aperiodic slope",1,954,"MFPCA","spline_ancova",0.35,0.00974239057210958,0.0337268439080801
+"Aperiodic slope",1,954,"Univariate FPCA","spline_ancova",0.455,0.0105610843093579,0.0352118587978539
+"Posterior alpha loss",1,954,"Bands","spline_ancova",0.975,0.0263782737210893,0.0110397010829098
+"Posterior alpha loss",1,954,"MFPCA","spline_ancova",0.385,0.00939120926075394,0.0344074846508721
+"Posterior alpha loss",1,954,"Univariate FPCA","spline_ancova",0.16,0.00715586329819503,0.0259229627936314
+"Combined (CAUEEG-like)",1,954,"Bands","spline_ancova",0.815,0.0189083914180629,0.0274567842253968
+"Combined (CAUEEG-like)",1,954,"MFPCA","spline_ancova",0.685,0.0133873834906429,0.0328462326606873
+"Combined (CAUEEG-like)",1,954,"Univariate FPCA","spline_ancova",0.83,0.018354309014079,0.0265612499705869

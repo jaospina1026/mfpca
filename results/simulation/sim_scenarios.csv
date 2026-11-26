@@ -1,0 +1,7 @@
+"scenario","theta","paf","chi","alpha","beta","alpha_regions"
+"Null (age only)",0,0,0,0,0,"all"
+"Theta increase",0.07,0,0,0,0,"all"
+"Alpha-peak slowing",0,0.55,0,0,0,"all"
+"Aperiodic slope",0,0,0.09,0,0,"all"
+"Posterior alpha loss",0,0,0,0.16,0,"0/0/1"
+"Combined (CAUEEG-like)",0.035,0.3,0,0.07,0.015,"all"
