@@ -30,6 +30,7 @@ sim_cfg <- list(
   K_test_uni  = 3,                          # components tested per region in the univariate FPCA
   age_adjust  = "spline",                   # normative curve: "linear" or "spline" (natural cubic spline, 3 df)
   strategy    = "spline_ancova",            # inferential strategy for Q3-Q5 (see `strategies`)
+  strategy_compare = "none_ancova",         # also analysed in Q3: ANCOVA without normative adjustment
   n_oracle    = 20000,                      # sample size of the noise-free reference
   bands       = list(delta = c(1, 4), theta = c(4, 8), alpha = c(8, 13), beta = c(13, 30)),
   mci_fraction = 0.4,                       # MCI effect as a fraction of the dementia effect
@@ -227,12 +228,14 @@ group_test <- function(S, grp, age = NULL, test = "kw") {
 # Inferential strategies compared in Q1. The default for Q3-Q5 is "spline_ancova".
 strategies <- list(
   none          = list(adjust = "none",   test = "kw"),
+  none_ancova   = list(adjust = "none",   test = "ancova"),
   linear        = list(adjust = "linear", test = "kw"),
   spline        = list(adjust = "spline", test = "kw"),
   spline_ancova = list(adjust = "spline", test = "ancova")
 )
-strategy_labels <- c(none = "No adjustment + KW", linear = "Linear normative + KW",
-                     spline = "Spline normative + KW", spline_ancova = "Spline normative + ANCOVA")
+strategy_labels <- c(none = "No adjustment + KW", none_ancova = "No adjustment + ANCOVA",
+                     linear = "Linear normative + KW", spline = "Spline normative + KW",
+                     spline_ancova = "Spline normative + ANCOVA")
 
 analyse <- function(sim, range = sim_cfg$range_main, strategy = "spline_ancova", B = NULL,
                     fixed_log_lambda = NULL, keep = FALSE) {
@@ -304,7 +307,7 @@ power_rows <- list()
 for (g in seq_len(nrow(grid))) {
   sc <- grid$scenario[g]; ns <- grid$n_scale[g]
   n_group <- round(sim_cfg$n_full * ns)
-  adj_levels <- if (sc == "Null (age only)") names(strategies) else sim_cfg$strategy
+  adj_levels <- if (sc == "Null (age only)") names(strategies) else unique(c(sim_cfg$strategy, sim_cfg$strategy_compare))
   res <- run_reps(sim_cfg$n_rep, function() {
     sim <- simulate_curves(n_group, scenarios[[sc]])
     do.call(rbind, lapply(adj_levels, function(a) {
@@ -327,7 +330,8 @@ cat("\nQ1. Type I error (nominal 0.05), groups differing only in age:\n")
 print(transform(tab_type1[, c("n_total", "strategy", "method", "reject", "mc_se")],
                 reject = round(reject, 3), mc_se = round(mc_se, 3)), row.names = FALSE)
 
-tab_pow <- subset(tab_power, scenario != "Null (age only)")
+tab_pow_all <- subset(tab_power, scenario != "Null (age only)")
+tab_pow <- subset(tab_pow_all, strategy == sim_cfg$strategy)
 cat("\nQ3/Q4. Power (age-adjusted analyses):\n")
 wide_pow <- reshape(tab_pow[, c("scenario", "n_total", "method", "reject")], idvar = c("scenario", "n_total"),
                     timevar = "method", direction = "wide")
@@ -341,12 +345,12 @@ save_plot(ggplot(d_t1, aes(factor(n_total), reject, fill = method)) +
             geom_errorbar(aes(ymin = pmax(reject - 1.96 * mc_se, 0), ymax = reject + 1.96 * mc_se),
                           position = position_dodge(width = 0.8), width = 0.2, linewidth = 0.3) +
             geom_hline(yintercept = 0.05, linetype = "dashed", colour = "grey30") +
-            facet_wrap(~ adjustment) + scale_fill_manual(values = method_col, name = NULL) +
+            facet_wrap(~ adjustment, nrow = 1) + scale_fill_manual(values = method_col, name = NULL) +
             scale_y_continuous(limits = c(0, 1)) +
             labs(x = "Total sample size", y = "Rejection rate",
                  title = "Q1. Type I error when the groups differ only in age",
                  subtitle = "Dashed line: nominal level 0.05; bars: 95 % Monte Carlo interval") + theme_paper,
-          "simfig2_type1_error.png", 10, 4.5)
+          "simfig2_type1_error.png", 13, 4.5)
 
 d_pw <- tab_pow; d_pw$scenario <- factor(d_pw$scenario, levels = names(scenarios)[-1])
 save_plot(ggplot(d_pw, aes(n_total, reject, colour = method, shape = method)) +
@@ -358,6 +362,23 @@ save_plot(ggplot(d_pw, aes(n_total, reject, colour = method, shape = method)) +
             labs(x = "Total sample size", y = "Power (any component or band, BH-adjusted)",
                  title = "Q3/Q4. Power to detect group differences by type of spectral change") + theme_paper,
           "simfig3_power.png", 13, 4.5)
+
+# Q3b. Is the normative adjustment needed when age is in the ANCOVA?
+d_cmp <- subset(tab_pow_all, strategy %in% c(sim_cfg$strategy, sim_cfg$strategy_compare))
+d_cmp$strategy <- factor(strategy_labels[d_cmp$strategy], levels = strategy_labels[c(sim_cfg$strategy, sim_cfg$strategy_compare)])
+d_cmp$scenario <- factor(d_cmp$scenario, levels = names(scenarios)[-1])
+cat("\nQ3b. Power with and without normative adjustment (both ANCOVA with ns(age, 3)):\n")
+w_cmp <- reshape(d_cmp[, c("scenario", "n_total", "method", "strategy", "reject")],
+                 idvar = c("scenario", "n_total", "method"), timevar = "strategy", direction = "wide")
+names(w_cmp) <- sub("^reject\\.", "", names(w_cmp))
+print(format(w_cmp[order(w_cmp$scenario, w_cmp$method, w_cmp$n_total), ], digits = 3), row.names = FALSE)
+save_plot(ggplot(d_cmp, aes(n_total, reject, colour = method, linetype = strategy)) +
+            geom_line(linewidth = 0.7) + geom_point(size = 1.8) +
+            facet_wrap(~ scenario, nrow = 1) + scale_colour_manual(values = method_col, name = NULL) +
+            scale_linetype_manual(values = c("solid", "dashed"), name = NULL) + ylim(0, 1) +
+            labs(x = "Total sample size", y = "Power",
+                 title = "Q3b. Power with (solid) and without (dashed) normative age adjustment") + theme_paper,
+          "simfig6_normative_vs_ancova.png", 13, 4.8)
 
 # =============================================================================
 # 5. Q2: recovery of the multivariate eigenfunctions

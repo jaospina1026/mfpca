@@ -1,0 +1,4 @@
+"element","log10_lambda","effective_df","rmse"
+"anterior",-2.5,28.6,0.0133
+"central",-2,26.8,0.0135
+"posterior",-2.5,28.6,0.0135
