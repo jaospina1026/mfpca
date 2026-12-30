@@ -66,13 +66,32 @@ w_theta <- c(anterior = 1.00, central = 0.85, posterior = 0.65)
 group_col <- c(Normal = "#2a78d6", MCI = "#eb6834", Dementia = "#1baf7a")
 method_col <- c("MFPCA" = "#e34948", "Univariate FPCA" = "#008300", "Bands" = "#4a3aa7")
 
-theme_paper <- theme_minimal(base_size = 11) +
-  theme(panel.grid.minor = element_blank(),
+# Figure style (revision): Helvetica-type font and sizes that stay legible at print width
+if (!exists("save_fig")) {
+  FIG_FAMILY <- local({
+    fams <- tryCatch(suppressWarnings(system("fc-list : family", intern = TRUE)), error = function(e) character(0))
+    if (any(grepl("Nimbus Sans", fams))) "Nimbus Sans" else if (any(grepl("Liberation Sans", fams))) "Liberation Sans" else "sans"
+  })
+  ggplot2::update_geom_defaults("text", list(family = FIG_FAMILY))
+  save_fig <- function(path, p, w = 9, h = 5) {
+    W <- if (w >= 8) 13.7 / 2.54 else 11.4 / 2.54     # print width in inches: MDPI text width or narrower
+    H <- h * W / w                                     # same aspect ratio as the original layout
+    png_cairo <- function(filename, width, height, ...)          # cairo renders plotmath symbols (eta, psi) correctly
+      grDevices::png(filename, width = width, height = height, units = "in", res = 600, type = "cairo", bg = "white")
+    ggplot2::ggsave(path, p, width = W, height = H, device = png_cairo)
+    ggplot2::ggsave(sub("\\.png$", ".pdf", path), p, width = W, height = H, bg = "white", device = grDevices::cairo_pdf)
+    invisible(path)
+  }
+}
+theme_paper <- theme_minimal(base_size = 9, base_family = FIG_FAMILY) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_blank(), plot.subtitle = element_blank(),
+        axis.text = element_text(size = rel(0.9), colour = "grey15"),
+        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(3, "pt"),
         panel.grid.major = element_line(colour = "grey92", linewidth = 0.3),
         strip.text = element_text(face = "bold"), legend.position = "top")
 save_plot <- function(p, name, w = 9, h = 5) {
   if (isTRUE(sim_cfg$show_plots)) print(p)
-  ggsave(file.path(sim_cfg$output_dir, name), p, width = w, height = h, dpi = 200, bg = "white")
+  save_fig(file.path(sim_cfg$output_dir, name), p, w, h)
 }
 write_table <- function(x, name) write.csv(x, file.path(sim_cfg$output_dir, name), row.names = FALSE)
 
@@ -345,23 +364,23 @@ save_plot(ggplot(d_t1, aes(factor(n_total), reject, fill = method)) +
             geom_errorbar(aes(ymin = pmax(reject - 1.96 * mc_se, 0), ymax = reject + 1.96 * mc_se),
                           position = position_dodge(width = 0.8), width = 0.2, linewidth = 0.3) +
             geom_hline(yintercept = 0.05, linetype = "dashed", colour = "grey30") +
-            facet_wrap(~ adjustment, nrow = 1) + scale_fill_manual(values = method_col, name = NULL) +
+            facet_wrap(~ adjustment, ncol = 3) + scale_fill_manual(values = method_col, name = NULL) +
             scale_y_continuous(limits = c(0, 1)) +
             labs(x = "Total sample size", y = "Rejection rate",
                  title = "Q1. Type I error when the groups differ only in age",
                  subtitle = "Dashed line: nominal level 0.05; bars: 95 % Monte Carlo interval") + theme_paper,
-          "simfig2_type1_error.png", 13, 4.5)
+          "simfig2_type1_error.png", 9, 6.2)
 
 d_pw <- tab_pow; d_pw$scenario <- factor(d_pw$scenario, levels = names(scenarios)[-1])
 save_plot(ggplot(d_pw, aes(n_total, reject, colour = method, shape = method)) +
             geom_line(linewidth = 0.7) + geom_point(size = 2.2) +
             geom_linerange(aes(ymin = pmax(reject - 1.96 * mc_se, 0), ymax = pmin(reject + 1.96 * mc_se, 1)),
                            linewidth = 0.4) +
-            facet_wrap(~ scenario, nrow = 1) + scale_colour_manual(values = method_col, name = NULL) +
+            facet_wrap(~ scenario, ncol = 3) + scale_colour_manual(values = method_col, name = NULL) +
             scale_shape_manual(values = c(16, 17, 15), name = NULL) + ylim(0, 1) +
-            labs(x = "Total sample size", y = "Power (any component or band, BH-adjusted)",
+            labs(x = "Total sample size", y = "Power",
                  title = "Q3/Q4. Power to detect group differences by type of spectral change") + theme_paper,
-          "simfig3_power.png", 13, 4.5)
+          "simfig3_power.png", 9, 6.2)
 
 # Q3b. Is the normative adjustment needed when age is in the ANCOVA?
 d_cmp <- subset(tab_pow_all, strategy %in% c(sim_cfg$strategy, sim_cfg$strategy_compare))
@@ -374,11 +393,11 @@ names(w_cmp) <- sub("^reject\\.", "", names(w_cmp))
 print(format(w_cmp[order(w_cmp$scenario, w_cmp$method, w_cmp$n_total), ], digits = 3), row.names = FALSE)
 save_plot(ggplot(d_cmp, aes(n_total, reject, colour = method, linetype = strategy)) +
             geom_line(linewidth = 0.7) + geom_point(size = 1.8) +
-            facet_wrap(~ scenario, nrow = 1) + scale_colour_manual(values = method_col, name = NULL) +
+            facet_wrap(~ scenario, ncol = 3) + scale_colour_manual(values = method_col, name = NULL) +
             scale_linetype_manual(values = c("solid", "dashed"), name = NULL) + ylim(0, 1) +
             labs(x = "Total sample size", y = "Power",
                  title = "Q3b. Power with (solid) and without (dashed) normative age adjustment") + theme_paper,
-          "simfig6_normative_vs_ancova.png", 13, 4.8)
+          "simfig6_normative_vs_ancova.png", 9, 6.2)
 
 # =============================================================================
 # 5. Q2: recovery of the multivariate eigenfunctions

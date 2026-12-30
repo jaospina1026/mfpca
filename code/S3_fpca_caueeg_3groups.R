@@ -49,14 +49,33 @@ channels  <- c("Fp1","F3","C3","P3","O1","Fp2","F4","C4","P4","O2",
 channel_order <- c("Fp1","Fp2","F7","F3","Fz","F4","F8","T3","C3","Cz","C4","T4",
                    "T5","P3","Pz","P4","T6","O1","O2")
 
-theme_paper <- theme_minimal(base_size = 11) +
-  theme(panel.grid.minor = element_blank(),
+# Figure style (revision): Helvetica-type font and sizes that stay legible at print width
+if (!exists("save_fig")) {
+  FIG_FAMILY <- local({
+    fams <- tryCatch(suppressWarnings(system("fc-list : family", intern = TRUE)), error = function(e) character(0))
+    if (any(grepl("Nimbus Sans", fams))) "Nimbus Sans" else if (any(grepl("Liberation Sans", fams))) "Liberation Sans" else "sans"
+  })
+  ggplot2::update_geom_defaults("text", list(family = FIG_FAMILY))
+  save_fig <- function(path, p, w = 9, h = 5) {
+    W <- if (w >= 8) 13.7 / 2.54 else 11.4 / 2.54     # print width in inches: MDPI text width or narrower
+    H <- h * W / w                                     # same aspect ratio as the original layout
+    png_cairo <- function(filename, width, height, ...)          # cairo renders plotmath symbols (eta, psi) correctly
+      grDevices::png(filename, width = width, height = height, units = "in", res = 600, type = "cairo", bg = "white")
+    ggplot2::ggsave(path, p, width = W, height = H, device = png_cairo)
+    ggplot2::ggsave(sub("\\.png$", ".pdf", path), p, width = W, height = H, bg = "white", device = grDevices::cairo_pdf)
+    invisible(path)
+  }
+}
+theme_paper <- theme_minimal(base_size = 9, base_family = FIG_FAMILY) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_blank(), plot.subtitle = element_blank(),
+        axis.text = element_text(size = rel(0.9), colour = "grey15"),
+        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(3, "pt"),
         panel.grid.major = element_line(colour = "grey92", linewidth = 0.3),
         strip.text = element_text(face = "bold"),
         legend.position = "top")
 save_plot <- function(p, name, w = 9, h = 5) {
   if (isTRUE(cfg$show_plots)) print(p)
-  ggsave(file.path(cfg$output_dir, name), p, width = w, height = h, dpi = 200, bg = "white")
+  save_fig(file.path(cfg$output_dir, name), p, w, h)
 }
 
 # =============================================================================
@@ -407,10 +426,10 @@ df4 <- data.frame(group = rep(meta$group, length(k4)),
                   score = as.vector(rho[, k4]))
 save_plot(ggplot(df4, aes(group, score, fill = group)) +
             geom_boxplot(width = 0.6, outlier.size = 0.5, colour = "grey25", linewidth = 0.3) +
-            facet_wrap(~ pc, nrow = 1, scales = "free_y") +
+            facet_wrap(~ pc, nrow = 2, scales = "free_y") +
             scale_fill_manual(values = group_col, guide = "none") +
             labs(x = NULL, y = "Score", title = "Multivariate FPCA scores by group") + theme_paper,
-          "fig4_mfpca_scores.png", 10, 4.2)
+          "fig4_mfpca_scores.png", 9, 6)
 
 # Fig. 5: plane of the two most discriminative components (largest Kruskal-Wallis H)
 top2 <- order(-tab_multi$KW_H)[1:2]
